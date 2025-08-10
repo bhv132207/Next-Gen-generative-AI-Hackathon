@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #0f0f23; color: #e2e8f0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .section { background: rgba(15, 15, 35, 0.9); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 15px; padding: 2rem; margin: 1rem 0; }
+        .btn { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; margin: 10px; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4); }
+        textarea, select { width: 100%; padding: 12px; background: rgba(30, 27, 75, 0.5); border: 2px solid rgba(99, 102, 241, 0.3); border-radius: 8px; color: #e2e8f0; margin: 10px 0; }
+        .output { background: rgba(30, 27, 75, 0.5); border: 2px solid rgba(99, 102, 241, 0.3); border-radius: 8px; padding: 1rem; margin: 10px 0; min-height: 100px; white-space: pre-wrap; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Simple Functionality Test</h1>
+        
+        <div class="section">
+            <h2>💻 Code Generator</h2>
+            <textarea id="description-input" placeholder="Describe what you want to build...">Create a simple HTML button with hover effects</textarea>
+            <select id="language-select">
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+                <option value="javascript">JavaScript</option>
+                <option value="react">React</option>
+            </select>
+            <button class="btn" onclick="generateCode()">Generate Code</button>
+            <div class="output">
+                <pre><code id="generated-code">// Generated code will appear here...</code></pre>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎨 Component Builder</h2>
+            <textarea id="component-description" placeholder="Describe your component...">Create a contact form with name, email, and message fields</textarea>
+            <select id="component-style">
+                <option value="modern">Modern</option>
+                <option value="minimal">Minimal</option>
+                <option value="gradient">Gradient</option>
+                <option value="glassmorphism">Glassmorphism</option>
+            </select>
+            <button class="btn" onclick="buildComponent()">Build Component</button>
+            <div id="component-preview" class="output">Component preview will appear here...</div>
+        </div>
+
+        <div class="section">
+            <h2>💬 Chatbot</h2>
+            <textarea id="chat-input" placeholder="Ask something...">What can you help me with?</textarea>
+            <button class="btn" onclick="testChat()">Send Message</button>
+            <div id="chat-output" class="output">Response will appear here...</div>
+        </div>
+    </div>
+
+    <script>
+        // Simple implementations for testing
+        console.log('🚀 Simple test page loaded');
+
+        // Test code generation
+        async function generateCode() {
+            console.log('🧪 generateCode called');
+            const description = document.getElementById('description-input').value;
+            const language = document.getElementById('language-select').value;
+            const output = document.getElementById('generated-code');
+            
+            console.log(`Description: ${description}, Language: ${language}`);
+            
+            output.textContent = 'Generating code...';
+            
+            try {
+                // Simple template-based generation for testing
+                let code = '';
+                
+                if (language === 'html') {
+                    code = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generated HTML</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #0f0f23; color: #e2e8f0; }
+        .btn { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4); }
+    </style>
+</head>
+<body>
+    <h1>Generated Content</h1>
+    <p>Based on: "${description}"</p>
+    <button class="btn" onclick="alert('Button clicked!')">Click Me</button>
+</body>
+</html>`;
+                } else if (language === 'css') {
+                    code = `/* Generated CSS based on: ${description} */
+.button {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}`;
+                } else if (language === 'javascript') {
+                    code = `// Generated JavaScript based on: ${description}
+function createButton() {
+    const button = document.createElement('button');
+    button.textContent = 'Generated Button';
+    button.className = 'btn';
+    
+    button.addEventListener('click', function() {
+        alert('Button clicked!');
+    });
+    
+    return button;
+}
+
+// Usage
+document.addEventListener('DOMContentLoaded', function() {
+    const container = document.body;
+    const button = createButton();
+    container.appendChild(button);
+});`;
+                } else if (language === 'react') {
+                    code = `// Generated React component based on: ${description}
+import React, { useState } from 'react';
+
+const GeneratedComponent = () => {
+    const [clicked, setClicked] = useState(false);
+    
+    const handleClick = () => {
+        setClicked(!clicked);
+        alert('Button clicked!');
+    };
+    
+    return (
+        <div style={{
+            padding: '20px',
+            background: '#0f0f23',
+            color: '#e2e8f0',
+            fontFamily: 'Arial, sans-serif'
+        }}>
+            <h2>Generated Component</h2>
+            <p>Based on: "${description}"</p>
+            <button
+                onClick={handleClick}
+                style={{
+                    background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+                    color: 'white',
+                    border: 'none',
+                    padding: '12px 24px',
+                    borderRadius: '8px',
+                    cursor: 'pointer'
+                }}
+            >
+                {clicked ? 'Clicked!' : 'Click Me'}
+            </button>
+        </div>
+    );
+};
+
+export default GeneratedComponent;`;
+                }
+                
+                setTimeout(() => {
+                    output.textContent = code;
+                    console.log('✅ Code generated successfully');
+                }, 500);
+                
+            } catch (error) {
+                console.error('❌ Error generating code:', error);
+                output.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        // Test component building
+        async function buildComponent() {
+            console.log('🧪 buildComponent called');
+            const description = document.getElementById('component-description').value;
+            const style = document.getElementById('component-style').value;
+            const preview = document.getElementById('component-preview');
+            
+            console.log(`Description: ${description}, Style: ${style}`);
+            
+            preview.innerHTML = 'Building component...';
+            
+            try {
+                setTimeout(() => {
+                    const component = `
+                        <div class="generated-component ${style}-style" style="
+                            background: rgba(15, 15, 35, 0.9);
+                            border: 1px solid rgba(99, 102, 241, 0.3);
+                            border-radius: 15px;
+                            padding: 2rem;
+                            color: #e2e8f0;
+                            backdrop-filter: blur(20px);
+                        ">
+                            <h3 style="color: #6366f1; margin-bottom: 1rem;">Generated Component</h3>
+                            <p><strong>Based on:</strong> "${description}"</p>
+                            <p><strong>Style:</strong> ${style}</p>
+                            <form style="margin-top: 1rem;">
+                                <div style="margin-bottom: 1rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; color: #cbd5e1;">Name:</label>
+                                    <input type="text" style="width: 100%; padding: 0.75rem; background: rgba(30, 27, 75, 0.5); border: 2px solid rgba(99, 102, 241, 0.3); border-radius: 8px; color: #e2e8f0;">
+                                </div>
+                                <div style="margin-bottom: 1rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; color: #cbd5e1;">Email:</label>
+                                    <input type="email" style="width: 100%; padding: 0.75rem; background: rgba(30, 27, 75, 0.5); border: 2px solid rgba(99, 102, 241, 0.3); border-radius: 8px; color: #e2e8f0;">
+                                </div>
+                                <div style="margin-bottom: 1rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; color: #cbd5e1;">Message:</label>
+                                    <textarea rows="4" style="width: 100%; padding: 0.75rem; background: rgba(30, 27, 75, 0.5); border: 2px solid rgba(99, 102, 241, 0.3); border-radius: 8px; color: #e2e8f0;"></textarea>
+                                </div>
+                                <button type="submit" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; border: none; padding: 0.75rem 2rem; border-radius: 8px; cursor: pointer;" onclick="alert('Form submitted!'); return false;">
+                                    Submit
+                                </button>
+                            </form>
+                        </div>
+                    `;
+                    
+                    preview.innerHTML = component;
+                    console.log('✅ Component built successfully');
+                }, 500);
+                
+            } catch (error) {
+                console.error('❌ Error building component:', error);
+                preview.innerHTML = `Error: ${error.message}`;
+            }
+        }
+
+        // Test chatbot
+        function testChat() {
+            console.log('🧪 testChat called');
+            const input = document.getElementById('chat-input').value;
+            const output = document.getElementById('chat-output');
+            
+            console.log(`Chat input: ${input}`);
+            
+            output.textContent = 'Processing...';
+            
+            try {
+                setTimeout(() => {
+                    let response = '';
+                    const lowerInput = input.toLowerCase();
+                    
+                    if (lowerInput.includes('help') || lowerInput.includes('what')) {
+                        response = "I can help you with:\n\n• Code Generation - Turn descriptions into HTML, CSS, JavaScript, React\n• Component Building - Create UI components from descriptions\n• Image Optimization - Resize and optimize images\n• Animation Generation - Create CSS animations\n\nWhat would you like to try?";
+                    } else if (lowerInput.includes('code')) {
+                        response = "The Code Generator can create HTML, CSS, JavaScript, and React code from your descriptions. Just describe what you want to build and select the language!";
+                    } else if (lowerInput.includes('component')) {
+                        response = "The Component Builder creates complete UI components from descriptions. Try describing a form, navigation bar, or card component!";
+                    } else {
+                        response = "Hello! I'm your AI assistant for this development platform. I can help you generate code, build components, optimize images, and create animations. What would you like to know?";
+                    }
+                    
+                    output.textContent = response;
+                    console.log('✅ Chat response generated');
+                }, 500);
+                
+            } catch (error) {
+                console.error('❌ Error in chat:', error);
+                output.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        console.log('✅ All functions defined and ready');
+    </script>
+</body>
+</html>

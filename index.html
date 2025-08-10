@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Gen AI Hackathon</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-robot"></i>
+                <span>Next Gen AI Hackathon</span>
+                <div class="ai-status" id="ai-status">
+                    <span class="ai-indicator">🤖</span>
+                    <span class="ai-text">AI Ready</span>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#tools" class="nav-link">Tools</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Next Gen AI Hackathon</h1>
+                <p class="hero-subtitle">Revolutionizing Development with AI-Powered Tools</p>
+                <p class="hero-description">Experience the future of web development with our suite of AI tools including code generation, UI building, real-time optimization, and intelligent animations.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('tools')">Explore Tools</button>
+                    <button class="btn btn-secondary" onclick="openChatbot()">Chat with AI</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-elements">
+                    <div class="floating-card" data-animation="float">
+                        <i class="fas fa-code"></i>
+                        <span>Code Gen</span>
+                    </div>
+                    <div class="floating-card" data-animation="float-delayed">
+                        <i class="fas fa-paint-brush"></i>
+                        <span>UI Builder</span>
+                    </div>
+                    <div class="floating-card" data-animation="float-slow">
+                        <i class="fas fa-image"></i>
+                        <span>Image AI</span>
+                    </div>
+                    <div class="floating-card" data-animation="float-reverse">
+                        <i class="fas fa-magic"></i>
+                        <span>Animations</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Powerful AI Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Descriptive to Code</h3>
+                    <p>Transform natural language descriptions into clean, functional code instantly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>UI Component Builder</h3>
+                    <p>Create beautiful, responsive UI components with AI-powered design assistance.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <h3>AI Image Optimizer</h3>
+                    <p>Intelligently resize, compress, and optimize images for any platform or use case.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3>Animation Generator</h3>
+                    <p>Generate smooth, engaging animations with AI-powered motion design.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <h3>AI Frontend Debugger</h3>
+                    <p>Debug CSS, JavaScript, and React issues instantly with TinyLlama AI assistance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="tools" class="tools">
+        <div class="container">
+            <h2 class="section-title">AI-Powered Tools</h2>
+            <div class="tools-container">
+                <!-- Descriptive to Code Tool -->
+                <div class="tool-panel" id="code-generator">
+                    <h3><i class="fas fa-code"></i> Descriptive to Code</h3>
+                    <div class="tool-content">
+                        <textarea id="description-input" placeholder="Describe what you want to build... (e.g., 'Create a responsive navigation bar with dropdown menus')"></textarea>
+                        <div class="tool-controls">
+                            <select id="language-select">
+                                <option value="html">HTML</option>
+                                <option value="css">CSS</option>
+                                <option value="javascript">JavaScript</option>
+                                <option value="react">React</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="generateCode()">Generate Code</button>
+                        </div>
+                        <div class="code-output">
+                            <pre><code id="generated-code">// Generated code will appear here...</code></pre>
+                            <button class="copy-btn" onclick="copyCode()"><i class="fas fa-copy"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Component Builder -->
+                <div class="tool-panel" id="ui-builder">
+                    <h3><i class="fas fa-paint-brush"></i> AI Component Builder</h3>
+                    <div class="tool-content">
+                        <div class="ui-controls">
+                            <div class="control-group">
+                                <label for="component-description">Describe your component:</label>
+                                <textarea id="component-description"
+                                         placeholder="e.g., 'Create a form with 3 text fields and a submit button' or 'Make a navigation bar with 5 links' or 'Build a card with an image and button'"
+                                         rows="3"></textarea>
+                                <div class="description-examples">
+                                    <small>Examples:</small>
+                                    <div class="example-buttons">
+                                        <button class="example-btn" onclick="setExample('Create a contact form with name, email, message fields and submit button')">Contact Form</button>
+                                        <button class="example-btn" onclick="setExample('Make a navigation bar with Home, About, Services, Contact links')">Navigation</button>
+                                        <button class="example-btn" onclick="setExample('Build a card with image placeholder and action button')">Card</button>
+                                        <button class="example-btn" onclick="setExample('Create 3 buttons: Primary, Secondary, and Danger')">Buttons</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="control-group">
+                                <label for="component-style">Style Theme:</label>
+                                <select id="component-style">
+                                    <option value="modern">Modern</option>
+                                    <option value="minimal">Minimal</option>
+                                    <option value="gradient">Gradient</option>
+                                    <option value="glassmorphism">Glassmorphism</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" onclick="buildComponent()">
+                                <i class="fas fa-magic"></i> Generate Component with AI
+                            </button>
+                        </div>
+                        <div class="component-preview" id="component-preview">
+                            <div class="preview-placeholder">
+                                <i class="fas fa-lightbulb"></i>
+                                <p>Describe what you want to build above, then click "Generate Component with AI"</p>
+                                <p><small>The AI will analyze your description and create the perfect component!</small></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Image Optimizer -->
+                <div class="tool-panel" id="image-optimizer">
+                    <h3><i class="fas fa-image"></i> AI Image Optimizer</h3>
+                    <div class="tool-content">
+                        <div class="image-upload-area" id="image-upload-area">
+                            <div class="upload-placeholder">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Drag & drop images here or click to browse</p>
+                                <input type="file" id="image-input" accept="image/*" multiple style="display: none;">
+                                <button class="btn btn-primary" onclick="document.getElementById('image-input').click()">
+                                    Choose Images
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="optimization-controls" id="optimization-controls" style="display: none;">
+                            <div class="control-group">
+                                <label>Usage Context:</label>
+                                <select id="usage-context">
+                                    <option value="web">Website/Blog</option>
+                                    <option value="social-instagram">Instagram Post</option>
+                                    <option value="social-facebook">Facebook Post</option>
+                                    <option value="social-twitter">Twitter/X Post</option>
+                                    <option value="social-linkedin">LinkedIn Post</option>
+                                    <option value="email">Email Newsletter</option>
+                                    <option value="print">Print Media</option>
+                                    <option value="mobile-app">Mobile App</option>
+                                    <option value="thumbnail">Thumbnail/Avatar</option>
+                                    <option value="hero">Hero/Banner Image</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label>Quality Priority:</label>
+                                <select id="quality-priority">
+                                    <option value="balanced">Balanced (Recommended)</option>
+                                    <option value="quality">Maximum Quality</option>
+                                    <option value="size">Minimum File Size</option>
+                                    <option value="speed">Fast Loading</option>
+                                </select>
+                            </div>
+
+                            <div class="control-group">
+                                <label>Output Format:</label>
+                                <select id="output-format">
+                                    <option value="auto">Auto (AI Decides)</option>
+                                    <option value="webp">WebP (Modern)</option>
+                                    <option value="jpeg">JPEG (Compatible)</option>
+                                    <option value="png">PNG (Lossless)</option>
+                                    <option value="avif">AVIF (Next-Gen)</option>
+                                </select>
+                            </div>
+
+                            <button class="btn btn-primary" onclick="optimizeImages()">
+                                <i class="fas fa-magic"></i> AI Optimize Images
+                            </button>
+                        </div>
+
+                        <div class="optimization-results" id="optimization-results">
+                            <!-- Results will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animation Generator -->
+                <div class="tool-panel" id="animation-generator">
+                    <h3><i class="fas fa-magic"></i> Animation Generator</h3>
+                    <div class="tool-content">
+                        <div class="animation-controls">
+                            <div class="control-group">
+                                <label>Animation Type:</label>
+                                <select id="animation-type">
+                                    <option value="fadeIn">Fade In</option>
+                                    <option value="slideIn">Slide In</option>
+                                    <option value="bounce">Bounce</option>
+                                    <option value="rotate">Rotate</option>
+                                    <option value="scale">Scale</option>
+                                    <option value="pulse">Pulse</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label>Duration (ms):</label>
+                                <input type="range" id="animation-duration" min="100" max="3000" value="1000" oninput="updateDurationDisplay()">
+                                <span id="duration-value">1000ms</span>
+                            </div>
+                            <div class="animation-controls">
+                                <button class="btn btn-primary" onclick="generateAnimation()">
+                                    <i class="fas fa-magic"></i> Generate Animation
+                                </button>
+                                <button class="btn btn-secondary" onclick="previewAnimation()">
+                                    <i class="fas fa-play"></i> Preview
+                                </button>
+                                <button class="btn btn-success" onclick="copyAnimationCSS()">
+                                    <i class="fas fa-copy"></i> Copy CSS
+                                </button>
+                            </div>
+                        </div>
+                        <div class="animation-preview">
+                            <div class="preview-element" id="preview-element">
+                                <div class="demo-box">Animation Preview</div>
+                            </div>
+                        </div>
+                        <div class="animation-code">
+                            <pre><code id="animation-css">/* Animation CSS will appear here */</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Frontend Debugger Section -->
+    <section class="tool-section">
+        <div class="container">
+            <div class="tool-card">
+                <div class="tool-header">
+                    <div class="tool-icon">🔧</div>
+                    <div>
+                        <h2>AI Frontend Debugger</h2>
+                        <p>Debug frontend issues with TinyLlama AI - get instant fixes for CSS, JavaScript, and React problems</p>
+                    </div>
+                </div>
+                <div class="tool-content">
+                    <div class="debugger-controls">
+                        <div class="control-group">
+                            <div class="model-selector-header">
+                                <label>AI Model:</label>
+                                <button class="btn btn-small" onclick="refreshDebuggerModels()" id="refresh-models-btn">
+                                    <i class="fas fa-sync-alt"></i> Refresh
+                                </button>
+                            </div>
+                            <select id="debugger-model">
+                                <option value="tinyllama">TinyLlama (Fast & Lightweight)</option>
+                                <option value="deepseek-r1:1.5b">DeepSeek R1 (Detailed Analysis)</option>
+                                <option value="codellama:7b">CodeLlama (Code Specialist)</option>
+                            </select>
+                            <small id="model-description">Fast responses, good for simple debugging issues</small>
+                        </div>
+                        <div class="control-group">
+                            <label>Problem Type:</label>
+                            <select id="problem-type">
+                                <option value="css">CSS Styling Issues</option>
+                                <option value="javascript">JavaScript Errors</option>
+                                <option value="react">React Component Issues</option>
+                                <option value="html">HTML Structure Problems</option>
+                                <option value="performance">Performance Issues</option>
+                                <option value="responsive">Responsive Design</option>
+                                <option value="general">General Frontend Issue</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="debugger-input">
+                        <label>Code or Error Message:</label>
+                        <textarea id="debug-input" placeholder="Paste your frontend code, error message, or describe the issue you're facing...
+
+Examples:
+• CSS: '.container { /* How to center this div? */ }'
+• JavaScript: 'TypeError: Cannot read property map of undefined'
+• React: 'Component not re-rendering when state changes'
+• HTML: 'Layout breaking on mobile devices'"></textarea>
+                    </div>
+
+                    <div class="debugger-actions">
+                        <button class="btn btn-primary" onclick="debugWithAI()">
+                            <i class="fas fa-bug"></i> Debug with AI
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearDebugger()">
+                            <i class="fas fa-eraser"></i> Clear
+                        </button>
+                        <button class="btn btn-success" onclick="copyDebugSolution()" id="copy-solution-btn" style="display: none;">
+                            <i class="fas fa-copy"></i> Copy Solution
+                        </button>
+                    </div>
+
+                    <div class="debugger-output" id="debugger-output" style="display: none;">
+                        <div class="output-header">
+                            <h4><i class="fas fa-lightbulb"></i> AI Solution</h4>
+                            <div class="model-badge" id="used-model-badge"></div>
+                        </div>
+                        <div class="solution-content">
+                            <pre id="debug-solution"></pre>
+                        </div>
+                        <div class="solution-actions">
+                            <button class="btn btn-small" onclick="rateSolution('good')">
+                                <i class="fas fa-thumbs-up"></i> Helpful
+                            </button>
+                            <button class="btn btn-small" onclick="rateSolution('bad')">
+                                <i class="fas fa-thumbs-down"></i> Not Helpful
+                            </button>
+                            <button class="btn btn-small" onclick="tryDifferentModel()">
+                                <i class="fas fa-redo"></i> Try Different Model
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="debugger-status" id="debugger-status">
+                        <div class="status-indicator">
+                            <span class="status-dot" id="ollama-status"></span>
+                            <span id="ollama-status-text">Checking Ollama connection...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Next Gen AI Hackathon</h2>
+            <div class="about-content">
+                <p>Welcome to the future of web development! Our Next Gen AI Hackathon platform brings together cutting-edge artificial intelligence with practical development tools to revolutionize how we build for the web.</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <h4>🚀 Innovation First</h4>
+                        <p>Pushing the boundaries of what's possible with AI-assisted development.</p>
+                    </div>
+                    <div class="about-feature">
+                        <h4>⚡ Real-time Processing</h4>
+                        <p>Instant feedback and optimization for seamless development experience.</p>
+                    </div>
+                    <div class="about-feature">
+                        <h4>🎨 Creative Freedom</h4>
+                        <p>Transform ideas into reality with intelligent design assistance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container" id="chatbot">
+        <div class="chatbot-header">
+            <h4><i class="fas fa-robot"></i> AI Assistant</h4>
+            <button class="close-btn" onclick="closeChatbot()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chatbot-messages" id="chatbot-messages">
+            <div class="message bot-message">
+                <p>Hello! I'm your AI assistant for the Next Gen AI Hackathon platform. I can help you understand our tools and features. What would you like to know?</p>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="user-input" placeholder="Ask me anything about our AI tools...">
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Chatbot Toggle Button -->
+    <button class="chatbot-toggle" onclick="toggleChatbot()">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- AI Configuration (optional - only needed for real AI integration) -->
+    <!-- <script src="ai-config.js"></script> -->
+
+    <!-- Main Application Script with Smart AI Simulation -->
+    <script src="script.js"></script>
+</body>
+</html>

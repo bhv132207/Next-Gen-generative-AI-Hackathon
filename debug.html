@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug - Next Gen AI Hackathon</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #0f0f23; color: #e2e8f0; padding: 20px; }
+        .debug-section { background: rgba(15, 15, 35, 0.9); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 15px; padding: 2rem; margin: 1rem 0; }
+        .btn { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; margin: 10px; }
+        .output { background: rgba(30, 27, 75, 0.5); border: 2px solid rgba(99, 102, 241, 0.3); border-radius: 8px; padding: 1rem; margin: 10px 0; min-height: 100px; white-space: pre-wrap; font-family: monospace; }
+        .status { padding: 10px; border-radius: 8px; margin: 10px 0; }
+        .success { background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; }
+        .error { background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; }
+        .info { background: rgba(99, 102, 241, 0.2); border: 1px solid #6366f1; }
+        textarea { width: 100%; padding: 12px; background: rgba(30, 27, 75, 0.5); border: 2px solid rgba(99, 102, 241, 0.3); border-radius: 8px; color: #e2e8f0; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Debug - Next Gen AI Hackathon</h1>
+    
+    <div class="debug-section">
+        <h2>📋 Script Loading Status</h2>
+        <div id="script-status" class="status info">Checking script loading...</div>
+        <button class="btn" onclick="checkScripts()">Check Scripts</button>
+    </div>
+
+    <div class="debug-section">
+        <h2>🔍 Function Availability</h2>
+        <div id="function-status" class="output">Checking functions...</div>
+        <button class="btn" onclick="checkFunctions()">Check Functions</button>
+    </div>
+
+    <div class="debug-section">
+        <h2>🧪 Simple Code Generation Test</h2>
+        <textarea id="test-description" placeholder="Test description">Create a simple HTML button</textarea>
+        <button class="btn" onclick="testSimpleGeneration()">Test Generation</button>
+        <div id="generation-output" class="output">Test results will appear here...</div>
+    </div>
+
+    <div class="debug-section">
+        <h2>📊 Console Output</h2>
+        <div id="console-log" class="output">Console messages will appear here...</div>
+        <button class="btn" onclick="clearLog()">Clear Log</button>
+    </div>
+
+    <script>
+        // Capture console output
+        const logDiv = document.getElementById('console-log');
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+        
+        function addLog(message, type = 'log') {
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.textContent += `[${timestamp}] ${type}: ${message}\n`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addLog(args.join(' '), 'LOG');
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addLog(args.join(' '), 'ERROR');
+        };
+        
+        console.warn = function(...args) {
+            originalWarn.apply(console, args);
+            addLog(args.join(' '), 'WARN');
+        };
+
+        // Capture script errors
+        window.addEventListener('error', function(e) {
+            addLog(`Script Error: ${e.message} at ${e.filename}:${e.lineno}`, 'ERROR');
+        });
+
+        function checkScripts() {
+            const statusDiv = document.getElementById('script-status');
+            let status = '';
+            
+            // Check if AI_PROVIDER is defined
+            if (typeof AI_PROVIDER !== 'undefined') {
+                status += `✅ AI_PROVIDER: ${AI_PROVIDER}\n`;
+            } else {
+                status += `❌ AI_PROVIDER: undefined\n`;
+            }
+            
+            // Check if aiService is defined
+            if (typeof aiService !== 'undefined') {
+                status += `✅ aiService: ${aiService ? 'initialized' : 'null'}\n`;
+            } else {
+                status += `❌ aiService: undefined\n`;
+            }
+            
+            // Check if AIService class is available
+            if (typeof AIService !== 'undefined') {
+                status += `✅ AIService class: available\n`;
+            } else {
+                status += `❌ AIService class: undefined\n`;
+            }
+            
+            statusDiv.textContent = status;
+            statusDiv.className = status.includes('❌') ? 'status error' : 'status success';
+        }
+
+        function checkFunctions() {
+            const outputDiv = document.getElementById('function-status');
+            let output = 'Function Availability Check:\n\n';
+            
+            const functionsToCheck = [
+                'generateCode',
+                'generateCodeWithAI',
+                'buildComponent',
+                'generateChatbotResponse',
+                'optimizeImages',
+                'generateAnimation',
+                'initializeAIService',
+                'updateAIStatus'
+            ];
+            
+            functionsToCheck.forEach(funcName => {
+                if (typeof window[funcName] === 'function') {
+                    output += `✅ ${funcName}: available\n`;
+                } else {
+                    output += `❌ ${funcName}: not found\n`;
+                }
+            });
+            
+            outputDiv.textContent = output;
+        }
+
+        function testSimpleGeneration() {
+            const description = document.getElementById('test-description').value;
+            const outputDiv = document.getElementById('generation-output');
+            
+            outputDiv.textContent = 'Testing simple generation...\n';
+            
+            try {
+                // Test if we can create a simple prompt
+                if (typeof createCodeGenerationPrompt === 'function') {
+                    const prompt = createCodeGenerationPrompt(description, 'html');
+                    outputDiv.textContent += `✅ Prompt created: ${JSON.stringify(prompt, null, 2)}\n`;
+                } else {
+                    outputDiv.textContent += `❌ createCodeGenerationPrompt function not found\n`;
+                }
+                
+                // Test smart simulation
+                if (typeof smartCodeGeneration === 'function') {
+                    smartCodeGeneration(description, 'html', {}).then(result => {
+                        outputDiv.textContent += `✅ Smart generation result:\n${result}\n`;
+                    }).catch(error => {
+                        outputDiv.textContent += `❌ Smart generation error: ${error.message}\n`;
+                    });
+                } else {
+                    outputDiv.textContent += `❌ smartCodeGeneration function not found\n`;
+                }
+                
+            } catch (error) {
+                outputDiv.textContent += `❌ Test error: ${error.message}\n`;
+                console.error('Test error:', error);
+            }
+        }
+
+        function clearLog() {
+            document.getElementById('console-log').textContent = '';
+        }
+
+        // Initialize
+        console.log('🔧 Debug page loaded');
+        
+        // Wait for scripts to load then check
+        setTimeout(() => {
+            checkScripts();
+            checkFunctions();
+        }, 1000);
+    </script>
+
+    <!-- Load the main scripts -->
+    <script src="ai-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

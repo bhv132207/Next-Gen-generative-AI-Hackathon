@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Next Gen AI Hackathon</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f0f23;
+            color: #e2e8f0;
+            margin: 0;
+            padding: 20px;
+        }
+        .test-section {
+            background: rgba(15, 15, 35, 0.9);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1rem 0;
+        }
+        .btn {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+        }
+        textarea, input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(30, 27, 75, 0.5);
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            border-radius: 8px;
+            color: #e2e8f0;
+            margin: 10px 0;
+        }
+        .output {
+            background: rgba(30, 27, 75, 0.5);
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 10px 0;
+            min-height: 100px;
+            white-space: pre-wrap;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .status.success { background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; }
+        .status.error { background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; }
+        .status.info { background: rgba(99, 102, 241, 0.2); border: 1px solid #6366f1; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Next Gen AI Hackathon - Functionality Test</h1>
+    
+    <div class="test-section">
+        <h2>🤖 AI Status Test</h2>
+        <div id="ai-status-display" class="status info">Testing AI connection...</div>
+        <button class="btn" onclick="testAIConnection()">Test AI Connection</button>
+    </div>
+
+    <div class="test-section">
+        <h2>💻 Code Generator Test</h2>
+        <textarea id="code-description" placeholder="Describe what you want to build...">Create a simple HTML button with hover effects</textarea>
+        <select id="code-language">
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+            <option value="javascript">JavaScript</option>
+        </select>
+        <button class="btn" onclick="testCodeGeneration()">Generate Code</button>
+        <div id="code-output" class="output">Generated code will appear here...</div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎨 Component Builder Test</h2>
+        <textarea id="component-description" placeholder="Describe your component...">Create a contact form with name, email, and message fields</textarea>
+        <button class="btn" onclick="testComponentBuilder()">Build Component</button>
+        <div id="component-output" class="output">Generated component will appear here...</div>
+    </div>
+
+    <div class="test-section">
+        <h2>💬 Chatbot Test</h2>
+        <input id="chat-input" placeholder="Ask something about the platform..." value="What can you help me with?">
+        <button class="btn" onclick="testChatbot()">Send Message</button>
+        <div id="chat-output" class="output">Chatbot response will appear here...</div>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 Console Logs</h2>
+        <div id="console-output" class="output">Console messages will appear here...</div>
+        <button class="btn" onclick="clearConsole()">Clear Console</button>
+    </div>
+
+    <script>
+        // Override console.log to display in our test interface
+        const originalLog = console.log;
+        const originalError = console.error;
+        const originalWarn = console.warn;
+        
+        function addToConsole(message, type = 'log') {
+            const consoleOutput = document.getElementById('console-output');
+            const timestamp = new Date().toLocaleTimeString();
+            consoleOutput.textContent += `[${timestamp}] ${type.toUpperCase()}: ${message}\n`;
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addToConsole(args.join(' '), 'log');
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addToConsole(args.join(' '), 'error');
+        };
+        
+        console.warn = function(...args) {
+            originalWarn.apply(console, args);
+            addToConsole(args.join(' '), 'warn');
+        };
+
+        // Test functions
+        function testAIConnection() {
+            const statusDiv = document.getElementById('ai-status-display');
+            statusDiv.textContent = 'Testing AI connection...';
+            statusDiv.className = 'status info';
+            
+            console.log('🧪 Testing AI connection...');
+            
+            // Check if AI_PROVIDER is defined
+            if (typeof AI_PROVIDER !== 'undefined') {
+                console.log(`AI_PROVIDER: ${AI_PROVIDER}`);
+                statusDiv.textContent = `AI Provider: ${AI_PROVIDER || 'null'}`;
+                statusDiv.className = 'status success';
+            } else {
+                console.error('AI_PROVIDER is not defined');
+                statusDiv.textContent = 'AI_PROVIDER not defined - check script loading';
+                statusDiv.className = 'status error';
+            }
+            
+            // Check if aiService exists
+            if (typeof aiService !== 'undefined') {
+                console.log(`aiService: ${aiService ? 'initialized' : 'null'}`);
+            } else {
+                console.error('aiService is not defined');
+            }
+        }
+
+        function testCodeGeneration() {
+            const description = document.getElementById('code-description').value;
+            const language = document.getElementById('code-language').value;
+            const output = document.getElementById('code-output');
+            
+            console.log(`🧪 Testing code generation: ${description} (${language})`);
+            output.textContent = 'Generating code...';
+            
+            // Test if generateCode function exists
+            if (typeof generateCode === 'function') {
+                console.log('generateCode function found');
+                try {
+                    generateCode();
+                } catch (error) {
+                    console.error('Error calling generateCode:', error);
+                    output.textContent = `Error: ${error.message}`;
+                }
+            } else {
+                console.error('generateCode function not found');
+                output.textContent = 'Error: generateCode function not found';
+            }
+        }
+
+        function testComponentBuilder() {
+            const description = document.getElementById('component-description').value;
+            const output = document.getElementById('component-output');
+            
+            console.log(`🧪 Testing component builder: ${description}`);
+            output.textContent = 'Building component...';
+            
+            // Test if buildComponent function exists
+            if (typeof buildComponent === 'function') {
+                console.log('buildComponent function found');
+                try {
+                    buildComponent();
+                } catch (error) {
+                    console.error('Error calling buildComponent:', error);
+                    output.textContent = `Error: ${error.message}`;
+                }
+            } else {
+                console.error('buildComponent function not found');
+                output.textContent = 'Error: buildComponent function not found';
+            }
+        }
+
+        function testChatbot() {
+            const message = document.getElementById('chat-input').value;
+            const output = document.getElementById('chat-output');
+            
+            console.log(`🧪 Testing chatbot: ${message}`);
+            output.textContent = 'Processing message...';
+            
+            // Test if generateChatbotResponse function exists
+            if (typeof generateChatbotResponse === 'function') {
+                console.log('generateChatbotResponse function found');
+                try {
+                    const response = generateChatbotResponse(message);
+                    output.textContent = response;
+                    console.log('Chatbot response generated successfully');
+                } catch (error) {
+                    console.error('Error calling generateChatbotResponse:', error);
+                    output.textContent = `Error: ${error.message}`;
+                }
+            } else {
+                console.error('generateChatbotResponse function not found');
+                output.textContent = 'Error: generateChatbotResponse function not found';
+            }
+        }
+
+        function clearConsole() {
+            document.getElementById('console-output').textContent = '';
+        }
+
+        // Initialize test
+        console.log('🧪 Test page loaded');
+        console.log('Testing basic functionality...');
+        
+        // Test if main scripts are loaded
+        setTimeout(() => {
+            testAIConnection();
+        }, 1000);
+    </script>
+
+    <!-- Load the main scripts -->
+    <script src="ai-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Setup - Next Gen AI Hackathon</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f0f23;
+            color: #e2e8f0;
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5rem;
+        }
+        
+        .ai-option {
+            background: rgba(15, 15, 35, 0.9);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(20px);
+        }
+        
+        .ai-option h2 {
+            color: #6366f1;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .badge {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .badge.fast {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+        
+        .badge.private {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+        }
+        
+        .setup-steps {
+            background: rgba(30, 27, 75, 0.5);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .setup-steps ol {
+            padding-left: 1.5rem;
+        }
+        
+        .setup-steps li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .code-block {
+            background: rgba(15, 15, 35, 0.8);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+        }
+        
+        .warning {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            color: #fbbf24;
+        }
+        
+        .success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            color: #34d399;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 AI Setup Guide</h1>
+        <p style="text-align: center; margin-bottom: 3rem; font-size: 1.2rem; color: #94a3b8;">
+            Choose your preferred FREE AI provider to power your Next Gen AI Hackathon website
+        </p>
+
+        <!-- Google Gemini -->
+        <div class="ai-option">
+            <h2>🏆 Google Gemini <span class="badge">RECOMMENDED</span></h2>
+            <p><strong>Free Tier:</strong> 15 requests/minute, 1 million tokens/day</p>
+            <p><strong>Best for:</strong> Code generation, UI components, image optimization</p>
+            
+            <div class="setup-steps">
+                <h3>Quick Setup (2 minutes):</h3>
+                <ol>
+                    <li>Go to <a href="https://makersuite.google.com/" target="_blank" style="color: #6366f1;">Google AI Studio</a></li>
+                    <li>Sign in with your Google account</li>
+                    <li>Click "Get API Key" → "Create API Key"</li>
+                    <li>Copy your API key</li>
+                    <li>Replace in ai-config.js:</li>
+                </ol>
+                <div class="code-block">
+gemini: {
+    apiKey: 'YOUR_GEMINI_API_KEY_HERE', // Paste your key here
+    // ... rest of config
+}</div>
+                <div class="code-block">
+// In script.js, replace:
+const aiService = new AIService('gemini');</div>
+            </div>
+            <a href="https://makersuite.google.com/" target="_blank" class="btn">Get Free Gemini API Key</a>
+        </div>
+
+        <!-- Groq -->
+        <div class="ai-option">
+            <h2>⚡ Groq <span class="badge fast">FASTEST</span></h2>
+            <p><strong>Free Tier:</strong> 14,400 tokens/day, extremely fast inference</p>
+            <p><strong>Best for:</strong> Real-time code generation, instant responses</p>
+            
+            <div class="setup-steps">
+                <h3>Quick Setup (2 minutes):</h3>
+                <ol>
+                    <li>Go to <a href="https://console.groq.com/" target="_blank" style="color: #6366f1;">Groq Console</a></li>
+                    <li>Sign up with email or GitHub</li>
+                    <li>Go to API Keys → Create API Key</li>
+                    <li>Copy your API key</li>
+                    <li>Replace in ai-config.js:</li>
+                </ol>
+                <div class="code-block">
+groq: {
+    apiKey: 'YOUR_GROQ_API_KEY_HERE', // Paste your key here
+    // ... rest of config
+}</div>
+                <div class="code-block">
+// In script.js, replace:
+const aiService = new AIService('groq');</div>
+            </div>
+            <a href="https://console.groq.com/" target="_blank" class="btn">Get Free Groq API Key</a>
+        </div>
+
+        <!-- Ollama -->
+        <div class="ai-option">
+            <h2>🔒 Ollama <span class="badge private">100% PRIVATE</span></h2>
+            <p><strong>Free Tier:</strong> Completely free, runs locally, no API key needed</p>
+            <p><strong>Best for:</strong> Privacy-conscious development, no internet required</p>
+            
+            <div class="setup-steps">
+                <h3>Quick Setup (5 minutes):</h3>
+                <ol>
+                    <li>Download <a href="https://ollama.ai/" target="_blank" style="color: #6366f1;">Ollama</a> for your OS</li>
+                    <li>Install and run Ollama</li>
+                    <li>Open terminal/command prompt</li>
+                    <li>Run: <code style="background: rgba(99, 102, 241, 0.2); padding: 0.25rem 0.5rem; border-radius: 4px;">ollama pull codellama:7b</code></li>
+                    <li>Start server: <code style="background: rgba(99, 102, 241, 0.2); padding: 0.25rem 0.5rem; border-radius: 4px;">ollama serve</code></li>
+                    <li>No API key needed!</li>
+                </ol>
+                <div class="code-block">
+// In script.js, replace:
+const aiService = new AIService('ollama');</div>
+                <div class="success">
+                    ✅ No API key required! Your data never leaves your computer.
+                </div>
+            </div>
+            <a href="https://ollama.ai/" target="_blank" class="btn">Download Ollama</a>
+        </div>
+
+        <!-- Hugging Face -->
+        <div class="ai-option">
+            <h2>🤗 Hugging Face <span class="badge">FLEXIBLE</span></h2>
+            <p><strong>Free Tier:</strong> 1,000 requests/month per model</p>
+            <p><strong>Best for:</strong> Code-specific models, experimentation</p>
+            
+            <div class="setup-steps">
+                <h3>Quick Setup (3 minutes):</h3>
+                <ol>
+                    <li>Go to <a href="https://huggingface.co/" target="_blank" style="color: #6366f1;">Hugging Face</a></li>
+                    <li>Sign up with email or GitHub</li>
+                    <li>Go to Settings → Access Tokens</li>
+                    <li>Create new token with "Read" permission</li>
+                    <li>Copy your token</li>
+                </ol>
+                <div class="code-block">
+huggingface: {
+    apiKey: 'YOUR_HF_TOKEN_HERE', // Paste your token here
+    // ... rest of config
+}</div>
+                <div class="code-block">
+// In script.js, replace:
+const aiService = new AIService('huggingface');</div>
+            </div>
+            <a href="https://huggingface.co/settings/tokens" target="_blank" class="btn">Get Free HF Token</a>
+        </div>
+
+        <div class="warning">
+            <h3>⚠️ Important Notes:</h3>
+            <ul>
+                <li>Never commit API keys to public repositories</li>
+                <li>Keep your API keys secure and private</li>
+                <li>Monitor your usage to stay within free limits</li>
+                <li>The website works perfectly without AI APIs (uses smart simulation)</li>
+            </ul>
+        </div>
+
+        <div class="success">
+            <h3>🎉 Ready to Go!</h3>
+            <p>Once you've set up your preferred AI provider, your Next Gen AI Hackathon website will have real AI-powered code generation, component building, image optimization, and animation creation!</p>
+            <p style="margin-top: 1rem;">
+                <a href="index.html" class="btn">Launch AI-Powered Website</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
